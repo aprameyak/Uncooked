@@ -1,15 +1,33 @@
 /**
- * Returns a color value for the current theme (light/dark).
- * 
- * @param props - Optional light/dark color overrides.
- *   - `props.light`: Color to use in light mode.
- *   - `props.dark`: Color to use in dark mode.
- * @param colorName - A key from the Colors.light/Colors.dark palette.
- * @returns The resolved color string for the current theme.
- * 
+ * Learn more about light and dark modes:
+ * https://docs.expo.dev/guides/color-schemes/
+ */
+
+import { Colors } from '@/constants/Colors';
+import { useColorScheme } from '@/hooks/useColorScheme';
+
+/**
+ * Resolves a color for the current theme, using light mode when no scheme is set.
+ *
+ * @param props - Optional `light` and `dark` overrides for their respective themes.
+ * @param colorName - A palette key defined in both `Colors.light` and `Colors.dark`.
+ * @returns The current theme's override, or its palette color when the override is missing or empty.
  * @example
  * ```ts
  * const textColor = useThemeColor({}, 'text');
- * const brandColor = useThemeColor({ light: '#000', dark: '#fff' }, 'primary');
+ * const backgroundColor = useThemeColor({ light: '#fff', dark: '#000' }, 'background');
  * ```
  */
+export function useThemeColor(
+  props: { light?: string; dark?: string },
+  colorName: keyof typeof Colors.light & keyof typeof Colors.dark
+) {
+  const theme = useColorScheme() ?? 'light';
+  const colorFromProps = props[theme];
+
+  if (colorFromProps) {
+    return colorFromProps;
+  } else {
+    return Colors[theme][colorName];
+  }
+}
