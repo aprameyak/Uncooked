@@ -30,67 +30,39 @@
 
 ## Environment Setup
 
-### Prerequisites
-
-- Node.js >= 18
-- npm or yarn
-- Expo CLI: `npm install -g expo-cli`
-- Android Studio / Xcode for device emulation (or physical device with Expo Go)
-
-### Installation
+Use Node.js 22.13 or newer for [Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/). No global Expo CLI is needed.
 
 ```bash
 git clone https://github.com/aprameyak/Uncooked.git
 cd Uncooked
-npm install
+npm ci
+npm start
 ```
 
-### Environment Variables
+To open the web version directly, run `npm run web` instead of `npm start`. For mobile, use the device or simulator options shown by Expo.
 
-Create a `.env` file in the project root with the following variables:
+### AI coach backend
 
-```env
-# Google Gemini API Key (required for AI wellness coach)
+Install backend dependencies from the repository root:
+
+```bash
+npm ci --prefix backend
+```
+
+Get a key from [Google AI Studio](https://ai.google.dev/gemini-api/docs/api-key). Create `backend/.env.local`, which Git ignores, and add:
+
+```dotenv
 GEMINI_API_KEY=your_gemini_api_key_here
-
-# Expo / React Native
-EXPO_PUBLIC_API_URL=http://localhost:3000
 ```
 
-Get your Gemini API key from [Google AI Studio](https://makersuite.google.com/app/apikey).
-
-### Running the App
+Keep this key on the server; do not add it to the Expo app or commit it. From the repository root, start the backend in a second terminal:
 
 ```bash
-# Start the development server
-npm run dev
-
-# Or start with Expo
-npx expo start
+node --env-file=backend/.env.local backend/index.js
 ```
 
-The app will be available at:
-- Mobile: Scan QR code with Expo Go app
-- Web: http://localhost:8081
-
-### Backend (Optional)
-
-The AI wellness coach requires a Node.js proxy backend:
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-The backend runs on port 3000 by default. Update `EXPO_PUBLIC_API_URL` in `.env` if using a different port.
-
----
-
-## Contributing
-
-PRs welcome! Please read our contributing guidelines before submitting.
+The coach currently calls `http://localhost:3001/coach` directly. Use the default port for local web development. On a physical device, `localhost` refers to the device itself; connecting to a backend on another machine requires changing the app's endpoint.
 
 ## License
 
-MIT License - see LICENSE file for details.
+[MIT](LICENSE)
