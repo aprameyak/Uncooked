@@ -30,4 +30,5 @@ Node.js + Express server for Uncook AI Coach (Google Gemini proxy)
 
 ## Notes
 
-- This backend now uses the Google Gemini API (https://ai.google.dev/). You must obtain a Gemini API key from Google AI Studio or the Google Cloud Console.
+- This backend uses the Google Gemini API (https://ai.google.dev/). You must obtain a Gemini API key from Google AI Studio or the Google Cloud Console.
+- No OpenAI API key is required or used. This backend exclusively uses Google Gemini.
