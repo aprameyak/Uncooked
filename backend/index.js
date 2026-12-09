@@ -12,7 +12,11 @@ const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/
 
 app.post('/coach', async (req, res) => {
   const { messages } = req.body;
-  if (!messages) return res.status(400).json({ error: 'No messages provided' });
+  // Validate shape before handing anything to the Gemini proxy: a missing,
+  // non-array or empty messages list is a client error, not a 500 later.
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return res.status(400).json({ error: 'messages must be a non-empty array' });
+  }
   try {
     // Gemini expects a different message format: [{role: 'user', parts: [{text: '...'}]}]
     // We'll concatenate the messages for a single prompt for simplicity
